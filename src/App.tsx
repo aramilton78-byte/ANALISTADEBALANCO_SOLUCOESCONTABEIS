@@ -238,6 +238,11 @@ export default function App() {
 
       const contentType = response.headers.get('content-type') || '';
       const rawBody = await response.text();
+      if (response.status === 413) {
+        throw new Error(
+          'O arquivo enviado excede o limite de tamanho da requisição (4,5 MB na Vercel). Reduza o PDF ou envie as demonstrações em Excel (.xlsx) ou CSV.'
+        );
+      }
       let payload: Record<string, unknown> = {};
       try {
         payload = rawBody ? JSON.parse(rawBody) : {};
